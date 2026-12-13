@@ -14,15 +14,28 @@ style_input = st.selectbox( "Select Explanation Style", ["Beginner-Friendly", "T
 
 length_input = st.selectbox( "Select Explanation Length", ["Short (1-2 paragraphs)", "Medium (3-5 paragraphs)", "Long (detailed explanation)"] )
 
-# template = load_prompt('02_prompt/prompt_template.json')
+template=load_prompt('template.json')
+
+# METHOD 1 
+
+# if st.button('Submit'):
+#     chain = template | model
+#     result = chain.invoke({
+#         'paper_input':paper_input,
+#         'style_input':style_input,
+#         'length_input':length_input
+#     })
+#     st.write(result.content[0]["text"])
 
 
 
-if st.button('Summarize'):
-    # chain = template | model
-    # result = model.invoke({
-    #     'paper_input':paper_input,
-    #     'style_input':style_input,
-    #     'length_input':length_input
-    # })
-    st.write('hello')
+# METHOD 2: USING template.invoke()
+prompt=template.invoke({'paper_input':paper_input,
+    'style_input':style_input,
+    'length_input':length_input
+})
+
+if st.button('Submit'):
+    result= model.invoke(prompt)
+    st.write(result.content) 
+
