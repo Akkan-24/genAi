@@ -14,7 +14,7 @@ with open('02_prompt\chat_box\chat_history.txt') as f:
 print(chat_history)
 
 # create prompt
-prompt = chat_template.invoke({'chat_history':chat_history, 'query':user_input})
+prompt = chat_template.invoke({'chat_history':chat_history, 'query':'user_input'})
 
 print(prompt)
 
