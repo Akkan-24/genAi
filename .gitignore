@@ -15,3 +15,6 @@ __pycache__/
 
 # Jupyter
 .ipynb_checkpoints/
+
+# Chroma vector database
+08_vector_stores/my_chroma_db/
